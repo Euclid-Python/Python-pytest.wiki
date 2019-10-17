@@ -1,0 +1,33 @@
+= Python pytest wiki
+
+
+== Pytest in jupyter
+
+Use the https://github.com/chmp/ipytest library.
+
+
+First cell must be 
+[source, python]
+----
+!pip install pytest ipytest -q
+
+import pytest
+import ipytest
+
+ipytest.config(rewrite_asserts=True, magics=True)
+
+current_notebook = 'runpytestinnotebook.ipynb'
+
+__file__ = current_notebook
+----
+
+The next cell :
+
+[source,python]
+----
+%%run_pytest[clean] -qq
+
+def test_plus():
+    assert 1+2 == 3
+----
+
